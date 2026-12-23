@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리동작 제30호 웹진 (11·12월)</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #f2f4f8;
+  text-align: center;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 20px 0 10px;
+}
+
+.guide {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.back-button {
+  display: inline-block;
+  padding: 0;
+  background: none;
+  color: #0000ee;
+  border-radius: 0;
+  text-decoration: underline;
+  font-size: 16px;
+}
+
+.slide {
+  display: none;
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide.active {
+  display: block;
+}
+
+.card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.controls {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #2c7be5;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:focus-visible,
+a:focus-visible,
+.dot:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+.secondary {
+  background: #6c757d;
+}
+
+.danger {
+  background: #dc3545;
+}
+
+.dots {
+  margin-top: 10px;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #cfd8e3;
+  cursor: pointer;
+  border: none;
+}
+
+.dot.active {
+  background: #2c7be5;
+}
+
+.status {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #444;
+  min-height: 1.2em;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.survey-button {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  display: inline-block;
+  padding: 12px 18px;
+  background: #dc3545;
+  color: white;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 16px;
+  z-index: 10;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 23px;
+  }
+
+  .slide {
+    min-height: 320px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 10px 16px;
+  }
+
+  .survey-button {
+    top: 6%;
+    right: 14%;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <center>
+    <a href="https://wooridjcil.github.io/wooridjcil/">
+      ← 이전 목록으로 돌아가기
+    </a>
+  </center>
+
+  <h1>우리동작 제30호 웹진 (11,12월)</h1>
+
+  <div class="guide" id="autoplay-guide">
+    자동 재생 시작 버튼을 누르면 현재 장부터 음성이 재생되고, 각 장이 끝나면 다음 장으로 자동으로 넘어갑니다.
+  </div>
+
+  <!-- 표지 : 1페이지 -->
+  <div class="slide active"
+       aria-hidden="false"
+       aria-label="1번 카드뉴스">
+
+    <div class="sr-only">1 / 8</div>
+    <h2 class="sr-only">제30호 우리동작 웹진</h2>
+
+    <img src="images/card1.png"
+         alt="제30호 우리동작 웹진 표지"
+         class="card-image">
+
+    <p class="sr-only">
+      안녕하세요. 제30호 우리동작 웹진을 발간하였습니다.
+
+      표지 설명:
+     반짝이는 크리스마스트리와 눈 내리는 창밖을 배경으로 산타 모자를 쓴 여성의 옆에 흰 지팡이와 루돌프 머리띠를 착용한 안내견이 나란히 앉아 있다. 여성은 강아지 인형이 담긴 빨간 선물 상자를 열며 환하게 웃고 있고, 안내견은 상자에 앞발을 올린 채 즐거운 표정을 짓고 있다.
+    </p>
+  </div>
+
+  <!-- 원고 1 : 2페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="2번 카드뉴스">
+
+    <div class="sr-only">2 / 8</div>
+    <h2 class="sr-only">생활체육교실 러닝</h2>
+
+    <img src="images/card2.png"
+         alt="생활체육교실 러닝"
+         class="card-image">
+
+    <p class="sr-only">
+      생활체육교실 러닝
+
+     최근 러닝에 대한 관심이 높아지는 가운데, 시각장애인의 체육활동 참여 기회 확대를 위해 10월 부터 11월까지 두달 간 러닝교실을 운영했습니다.
+스트레칭과 하체 근력 운동으로 기초 체력을 다진 후, 가이드러너와 호흡을 맞추며 쉬지 않고 달릴 수 있는 시간을 20분에서 50분까지 차근차근 늘려갔습니다.
+그리고 마침내 제23회 한강시민마라톤대회에 참가해 그동안 갈고닦은 실력을 발휘하며 각자 도전한 5km와 10km 코스를 모두 안전하게 완주했습니다. 결승선을 통과하며 벅찬 성취감과 달리기의 즐거움을 느낀 참가자들! 러닝교실이 끝난 후에도 시각장애인 마라톤 동호회에 가입해 달리기를 이어가는 등 두달간의 도전은 일상 속 새로운 활력으로 이어지고 있습니다. 앞으로도 힘차게 달려봅시다. 파이팅!
+
+      사진 설명:
+     반포 종합운동장에서 훈련중인 참여자들과 가이드 러너.
+ 한강시민마라톤대회에서 달리기 전 단체 사진
+    </p>
+  </div>
+
+  <!-- 원고 2 : 3페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="3번 카드뉴스">
+
+    <div class="sr-only">3 / 8</div>
+    <h2 class="sr-only">오감밴드 쇼케이스  「꿈이어도」 </h2>
+
+    <img src="images/card3.png"
+         alt="오감밴드 쇼케이스  「꿈이어도」 "
+         class="card-image">
+
+    <p class="sr-only">
+     지난 11월 13일 금요일, 구름아래소극장에서 오감밴드의 미니앨범 3집  「꿈이어도」 발매기념 쇼케이스가 열렸습니다.
+신곡부터 1·2집 수록곡까지, 오감밴드의 다채로운 음악이 무대를 가득 채웠고, 색소폰과 트럼펫이 어우러진 풍성한 연주에 관객들의 환호가 더해져 공연장의 열기는 후끈 달아올랐습니다. 이날의 하이라이트! 관객 참여 이벤트는 ‘토요일에 만나’, 가사 없는 연주곡  ‘다라리리’에 이어서 타이틀  '꿈이어도'까지 관객들이 직접 따라 부르며 웃음과 박수가 끊이질 않았습니다.
+오감밴드의 음악은 다양한 음원 플랫폼을 통해 일상에서도 즐길 수 있습니다. 앞으로 이어갈 오감밴드만의 음악 여정에 많은 관심과 응원 부탁드립니다.
+
+      사진 설명:
+많은 관중 앞에서 열정적인 공연을 펼치는 오감밴드,
+우주를 연상시키는 화려한 영상 배경과 어우러진 오감밴드의 멋진 무대,
+오감밴드 3집 앨범 「꿈이어도」 앨범 자켓 사진
+    </p>
+  </div>
+
+  <!-- 원고 3 : 4페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="4번 카드뉴스">
+
+    <div class="sr-only">4 / 8</div>
+    <h2 class="sr-only">
+      나도코딩 세미나 
+    </h2>
+
+    <img src="images/card4.png"
+         alt="나도코딩 세미나 "
+         class="card-image">
+
+    <p class="sr-only">
+    나도코딩 세미나 
+
+     11월 14일 토요일, 자조모임 나도코딩에서 ‘AI 시대를 맞이한 시각장애인의 디지털 활용’을  주제로 세미나를 개최하여 다양한 AI 활용 경험과 노하우를 공유했습니다.
+첫 번째 주제에서는 알리의 접근성 연구소 김찬홍 대표가 Aside 브라우저를 활용한 웹서핑과 민원서류 발급 과정을 직접 시연하며 인터넷을 더욱 편리하게 이용할 수 있는 방법을 소개했습니다.
+두 번째 주제는 AI 교육 전문가인 신하철 강사가 교육 현장에서 경험한 시각장애인 AI 활용 사례와 교육 과정에서 마주하는 현실적인 어려움을 공유하며, 서로의 경험에 공감하는 시간을 가졌습니다. 앞으로도 나도코딩은 빠르게 발전하는 AI 시대에 발맞춰 시각장애인의 정보 공유와 교류의 기회를 확대하고, AI 기술을 일상에서 보다 편리하게 활용할 수 있도록 함께 고민하고 노력하겠습니다.
+
+      사진 설명:
+      김찬홍 대표의 주제발표를 경청하는 자조모임 참여자들, AI 교육을 주제로 발표하는 신하철 강사의 모습
+    </p>
+  </div>
+
+  <!-- 원고 4 : 5페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="5번 카드뉴스">
+
+    <div class="sr-only">5 / 8</div>
+    <h2 class="sr-only">SEESAW 어울림 아트워크샵 도자기공예</h2>
+
+    <img src="images/card5.png"
+         alt="SEESAW 어울림 아트워크샵 도자기공예"
+         class="card-image">
+
+    <p class="sr-only">
+      SEESAW 어울림 아트워크샵 도자기공예
+11월 29일 일요일 시각장애인 참여자들과 국제학교 자원봉사단체 SEESAW 학생들이 짝을 이루어 흙을 만지고 빚으며 나만의 도자기를 만들었습니다.
+강사의 지도 아래 흙을 빚어 컵과 볼, 접시 등 다양한 형태를 만들고, 모양틀로 찍어낸
+장식과 알록달록한 색을 더해 개성 넘치는 작품을 완성했습니다. 이후 자유롭게 물레를
+ 돌리며 생각과 다른 모양에 웃음이 터지기도 했지만, 다시 흙을 다듬어 도자기공예의
+색다른 재미를 느꼈습니다.  각자의 개성을 담은 도자기를 탄생한 하루! 함께 흙을 빚으며 서로의 마음도 한층 가까워지는 즐거운 시간이었습니다.
+
+      사진 설명:
+물레를 이용해 도자기를 빚는 모습, 테이블에 옹기종기 모여 접시를 만드는 모습, SEESAW 학생들과 참여자들이 각자 완성한 작품을 들고 찍은 단체사진.
+    </p>
+  </div>
+
+  <!-- 원고 5 : 6페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="6번 카드뉴스">
+
+    <div class="sr-only">6 / 8</div>
+    <h2 class="sr-only">
+      2026년 사업보고회 ‘우리동작 we on’
+    </h2>
+
+    <img src="images/card6.png"
+         alt="2026년 사업보고회 ‘우리동작 we on’"
+         class="card-image">
+
+    <p class="sr-only">
+    12월 11일 금요일 우리동작장애인자립생활센터와 사단법인 윌의 2026년 사업보고회가 성황리에 마무리되었습니다. 김예지 국회의원을 비롯한 여러 내빈과 참석자들이 자리를 빛내주셨으며, 강석철·이은미 사회자의 재치 있는 진행으로 올 한 해의 발자취와 사업 성과를 돌아볼 수 있었습니다. 우수 활동지원사, IL 리더, 우수 근로지원인 및 우수 직원 시상식에서는 각자의 자리에서 빛나는 활약을 보여주신 분들께 축하와 감사의 박수를 보냈습니다. 
+올 한 해 우리동작과 함께해 주신 모든 분께 감사드리며, 2027년에도 더 많은 웃음과 행복, 새로운 도전으로 함께 나아가겠습니다! 새해에도 우리동작의 힘찬 발걸음에 많은 응원 부탁드립니다.
+
+      사진 설명:
+강윤택 센터장의 인사말, 우수 근로지원인 시상모습, IL리더상 수상자들과 단체사진, 박수로 환호하는 참석자들, 열띈 사회를 보고 있는 강석철, 이은미 사회자.  
+    </p>
+  </div>
+
+  <!-- 원고 6 : 7페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="7번 카드뉴스">
+
+    <div class="sr-only">7 / 8</div>
+    <h2 class="sr-only">
+      신입직원소개
+    </h2>
+
+    <img src="images/card7.png"
+         alt="신입직원소개"
+         class="card-image">
+
+    <p class="sr-only">
+ - 박진해
+ 안녕하세요. 손잡다장애인자립생활센터의 박진해입니다. 배움의 자세로 매 순간 성장하며, 당사자의 목소리에 귀 기울이고 함께 고민하며 소통하는 직원이 되겠습니다. 동료들과도 서로 배우고 협력하며 센터에 보탬이 되는 사람이 되겠습니다. 잘 부탁드립니다.
+
+ - 인상필
+안녕하세요. 전환지원부 주거코디네이터 인상필입니다. 장애인지원주택이 단순한 주거 공간을 넘어, 나다운 일상을 마음껏 그려나갈 수 있는 든든한 시작점이 되기를 바랍니다. 입주자분들이 지역사회 안에서 자신만의 속도로 주체적인 삶을 살아갈 수 있도록 곁에서 함께 걸으며, 편하게 기댈 수 있는 이웃이자 든든한 조력자로 최선을 다하겠습니다.
+    </p>
+  </div>
+
+  <!-- 원고 7 : 8페이지 -->
+  <div class="slide"
+       aria-hidden="true"
+       aria-label="8번 카드뉴스">
+
+    <div class="sr-only">8 / 8</div>
+    <h2 class="sr-only">오시는 길 및 후원 안내</h2>
+
+    <img src="images/card8.png"
+         alt="우리동작 오시는 길 및 후원 안내"
+         class="card-image">
+
+    <a href="https://naver.me/GhwGuX7R"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="survey-button">
+      만족도 조사
+    </a>
+
+    <p class="sr-only">
+      오시는 길.
+
+      오른쪽 상단의 만족도 조사 버튼을 통해
+      의견을 남겨주시면,
+      우리동작 웹진의 발전과 개선에
+      큰 도움이 됩니다.
+
+      후원 안내.
+
+      국민은행 029301-04-251295.
+      예금주 사단법인 윌.
+
+기부금 영수증을 발급해 드리며,
+연말정산 시 세액공제 혜택을 받으실 수 있습니다.
+
+      열린터:
+      서울시 동작구 상도로 43,
+      정원빌딩 지하 1층.
+
+      사무실:
+      서울시 동작구 상도로 36,
+      골든노블레스 2층.
+
+      우리동작 대표전화 02-812-2536.
+      근로지원 서비스 02-812-2538.
+      장애인활동지원 서비스 02-817-2536.
+
+      강남 및 서울동부 지역
+      장애인활동지원 서비스 강남윌
+      02-6956-1006.
+
+      팩스 02-6280-2536.
+      홈페이지 www.wdcil.org.
+      유튜브 ‘우리동작CIL’ 검색.
+
+      인스타그램 wooridjcil.
+      페이스북 ‘우리동작장애인자립생활센터’ 페이지.
+
+      발행인 강윤택.
+      발행월 2026년 12월.
+      디자인 및 발행처
+      우리동작장애인자립생활센터.
+    </p>
+  </div>
+
+  <!-- 재생 버튼 -->
+  <div class="controls"
+       role="group"
+       aria-label="카드뉴스 재생 제어">
+
+    <button type="button"
+            onclick="prevSlide()"
+            aria-label="이전 장으로 이동">
+      이전
+    </button>
+
+    <button type="button"
+            id="autoplayBtn"
+            onclick="startAutoPlay()"
+            aria-label="자동 재생 시작"
+            aria-describedby="autoplay-guide"
+            aria-pressed="false">
+      자동 재생 시작
+    </button>
+
+    <button type="button"
+            class="secondary"
+            onclick="speakCurrentSlide()"
+            aria-label="현재 장 듣기">
+      현재 장 듣기
+    </button>
+
+    <button type="button"
+            class="danger"
+            onclick="stopAutoPlay()"
+            aria-label="자동 재생 정지">
+      정지
+    </button>
+
+    <button type="button"
+            onclick="nextSlide()"
+            aria-label="다음 장으로 이동">
+      다음
+    </button>
+  </div>
+
+  <!-- 페이지 이동 -->
+  <div class="dots"
+       role="group"
+       aria-label="카드뉴스 장 선택">
+
+    <span class="dot active"
+          role="button"
+          tabindex="0"
+          aria-label="1장으로 이동"
+          onclick="manualGoToSlide(0)"
+          onkeydown="handleDotKey(event,0)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="2장으로 이동"
+          onclick="manualGoToSlide(1)"
+          onkeydown="handleDotKey(event,1)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="3장으로 이동"
+          onclick="manualGoToSlide(2)"
+          onkeydown="handleDotKey(event,2)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="4장으로 이동"
+          onclick="manualGoToSlide(3)"
+          onkeydown="handleDotKey(event,3)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="5장으로 이동"
+          onclick="manualGoToSlide(4)"
+          onkeydown="handleDotKey(event,4)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="6장으로 이동"
+          onclick="manualGoToSlide(5)"
+          onkeydown="handleDotKey(event,5)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="7장으로 이동"
+          onclick="manualGoToSlide(6)"
+          onkeydown="handleDotKey(event,6)"></span>
+
+    <span class="dot"
+          role="button"
+          tabindex="0"
+          aria-label="8장으로 이동"
+          onclick="manualGoToSlide(7)"
+          onkeydown="handleDotKey(event,7)"></span>
+  </div>
+
+  <div class="status"
+       id="status"
+       role="status"
+       aria-live="polite"
+       aria-atomic="true">
+    대기 중
+  </div>
+
+  <div style="margin-top:20px;">
+    <img
+      src="https://visitor-badge.laobi.icu/badge?page_id=wooridjcil.vol30"
+      alt="조회수">
+  </div>
+
+</div>
+
+<script>
+let wakeLock = null;
+
+async function requestWakeLock() {
+  try {
+    if ("wakeLock" in navigator && wakeLock === null) {
+      wakeLock = await navigator.wakeLock.request("screen");
+    }
+  } catch (error) {
+    console.log("화면 꺼짐 방지 실패:", error);
+  }
+}
+
+async function releaseWakeLock() {
+  if (wakeLock !== null) {
+    try {
+      await wakeLock.release();
+    } catch (error) {
+      console.log("화면 꺼짐 방지 해제 실패:", error);
+    }
+    wakeLock = null;
+  }
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+const statusEl = document.getElementById("status");
+const autoplayBtn = document.getElementById("autoplayBtn");
+
+let autoPlay = false;
+let currentAudio = null;
+let playbackToken = 0;
+let advanceTimer = null;
+
+function updateStatus(text) {
+  statusEl.textContent = text;
+}
+
+function updateAutoPlayButtonState(isPlaying) {
+  autoplayBtn.setAttribute(
+    "aria-pressed",
+    isPlaying ? "true" : "false"
+  );
+
+  autoplayBtn.textContent =
+    isPlaying ? "자동 재생 중" : "자동 재생 시작";
+
+  autoplayBtn.setAttribute(
+    "aria-label",
+    isPlaying ? "자동 재생 실행 중" : "자동 재생 시작"
+  );
+}
+
+function showSlide(index) {
+  slides.forEach((slide, i) => {
+    const isActive = i === index;
+
+    slide.classList.toggle("active", isActive);
+
+    slide.setAttribute(
+      "aria-hidden",
+      isActive ? "false" : "true"
+    );
+
+    dots[i].classList.toggle("active", isActive);
+
+    dots[i].setAttribute(
+      "aria-current",
+      isActive ? "true" : "false"
+    );
+  });
+
+  currentSlide = index;
+  updateStatus(`${currentSlide + 1}장으로 이동`);
+}
+
+function getAudioPath(index) {
+  return `audio/card${index + 1}.mp3`;
+}
+
+function getAudioPaths(index) {
+  return [getAudioPath(index)];
+}
+
+function stopCurrentAudio() {
+  playbackToken++;
+
+  if (advanceTimer !== null) {
+    clearTimeout(advanceTimer);
+    advanceTimer = null;
+  }
+
+  if (currentAudio) {
+    currentAudio.onended = null;
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    currentAudio = null;
+  }
+}
+
+function playAudioForSlide(index, onEndCallback) {
+  stopCurrentAudio();
+
+  const token = playbackToken;
+  const audioPaths = getAudioPaths(index);
+  let audioIndex = 0;
+
+  function playNextAudio() {
+    if (token !== playbackToken) return;
+
+    if (audioIndex >= audioPaths.length) {
+      currentAudio = null;
+
+      if (typeof onEndCallback === "function") {
+        onEndCallback();
+      }
+      return;
+    }
+
+    const audio = new Audio(audioPaths[audioIndex]);
+    currentAudio = audio;
+    audioIndex++;
+
+    audio.onplay = function() {
+      if (token !== playbackToken) return;
+
+      updateStatus(
+        `${index + 1}장 음성 ${audioIndex}/${audioPaths.length} 재생 중`
+      );
+    };
+
+    audio.onended = function() {
+      if (token !== playbackToken) return;
+      if (currentAudio !== audio) return;
+
+      playNextAudio();
+    };
+
+    audio.onerror = function() {
+      if (token !== playbackToken) return;
+
+      updateStatus("오디오 파일을 불러오지 못했습니다");
+      autoPlay = false;
+      updateAutoPlayButtonState(false);
+      releaseWakeLock();
+    };
+
+    audio.play().catch(() => {
+      if (token !== playbackToken) return;
+
+      updateStatus(
+        "음성 재생이 차단되었습니다. 재생 버튼을 다시 눌러주세요."
+      );
+
+      autoPlay = false;
+      updateAutoPlayButtonState(false);
+      releaseWakeLock();
+    });
+  }
+
+  playNextAudio();
+}
+
+function speakCurrentSlide() {
+  autoPlay = false;
+  updateAutoPlayButtonState(false);
+  releaseWakeLock();
+
+  playAudioForSlide(currentSlide, function() {
+    updateStatus(`${currentSlide + 1}장 재생 완료`);
+  });
+}
+
+function playSlideAndAdvance() {
+  if (!autoPlay) return;
+
+  playAudioForSlide(currentSlide, function() {
+    if (!autoPlay) return;
+
+    if (currentSlide < slides.length - 1) {
+      showSlide(currentSlide + 1);
+
+      advanceTimer = setTimeout(function() {
+        advanceTimer = null;
+        playSlideAndAdvance();
+      }, 800);
+
+    } else {
+      autoPlay = false;
+      updateAutoPlayButtonState(false);
+      releaseWakeLock();
+
+      updateStatus("전체 카드뉴스 재생이 끝났습니다");
+    }
+  });
+}
+
+function startAutoPlay() {
+  stopCurrentAudio();
+
+  autoPlay = true;
+  updateAutoPlayButtonState(true);
+  updateStatus("자동 재생 시작");
+
+  requestWakeLock();
+  playSlideAndAdvance();
+}
+
+function stopAutoPlay() {
+  autoPlay = false;
+  updateAutoPlayButtonState(false);
+
+  stopCurrentAudio();
+  releaseWakeLock();
+
+  updateStatus("정지됨");
+}
+
+function nextSlide() {
+  stopAutoPlay();
+
+  let next = currentSlide + 1;
+
+  if (next >= slides.length) {
+    next = 0;
+  }
+
+  showSlide(next);
+}
+
+function prevSlide() {
+  stopAutoPlay();
+
+  let prev = currentSlide - 1;
+
+  if (prev < 0) {
+    prev = slides.length - 1;
+  }
+
+  showSlide(prev);
+}
+
+function manualGoToSlide(index) {
+  stopAutoPlay();
+  showSlide(index);
+}
+
+function handleDotKey(event, index) {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    manualGoToSlide(index);
+  }
+}
+
+showSlide(0);
+updateAutoPlayButtonState(false);
+</script>
+
+</body>
+</html>
